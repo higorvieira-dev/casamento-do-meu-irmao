@@ -62,7 +62,12 @@ body:not(.aberto) main,body:not(.aberto) footer{display:none}
 .collage-carousel-wrapper,
 .details-collage-wrapper,
 .save-story-wrapper{position:relative;width:100%;display:flex;align-items:center;justify-content:center;padding:clamp(36px,5vw,76px) 0;overflow:clip}
-.collage-carousel-wrapper{background:radial-gradient(circle at 20% 30%, rgba(169, 149, 112, 0.25), transparent 45%),linear-gradient(rgba(26, 30, 22, 0.48), rgba(18, 22, 16, 0.68)),url('./img/background3.jpg') 55% 35% / cover no-repeat}
+.collage-carousel-wrapper{
+  background:
+    radial-gradient(circle at 20% 30%, rgba(169, 149, 112, 0.25), transparent 45%),
+    linear-gradient(rgba(26, 30, 22, 0.48), rgba(18, 22, 16, 0.68)),
+    url('./img/background4.jpg') 55% 35% / cover no-repeat;
+}
 .details-collage-wrapper{background:radial-gradient(circle at 20% 30%, rgba(169, 149, 112, 0.25), transparent 45%),linear-gradient(rgba(26, 30, 22, 0.48), rgba(18, 22, 16, 0.68)),url('./img/background4.jpg') 55% 35% / cover no-repeat}
 .save-story-wrapper{background:#f2f0e8}
 
@@ -189,7 +194,15 @@ body:not(.aberto) .carousel-controls{display:none}
 .detail-icon{font-size:24px;color:var(--olive)}.detail h3{font:9px Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase;margin:14px 0 10px;color:var(--olive-dark)}
 .detail p{font-size:20px;line-height:1.4;margin:0;color:#6e7063}
 .detail-map-link{display:inline-block;margin-top:10px;font:500 9.5px 'Montserrat',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--olive-dark);text-decoration:none;border-bottom:1px solid var(--olive-dark);padding-bottom:2px}
-.story-band{min-height:clamp(380px,55vw,520px);background:linear-gradient(#27302055,#27302055),url('./img/previa-93.jpg') center/cover;display:grid;place-items:center;color:#fff;text-align:center;padding:70px 20px}
+.story-band{
+  min-height:clamp(380px,55vw,520px);
+  background:linear-gradient(#27302055,#27302055),url('./img/previa-121.jpg') center/cover;
+  display:grid;
+  place-items:center;
+  color:#fff;
+  text-align:center;
+  padding:70px 20px;
+}
 .story-band .eyebrow{color:#e5dec9}.story-band .script{color:#fff}.story-band p{max-width:510px;margin:auto;font-size:19px;line-height:1.5;color:#f2efe6}
 .story-section{background:#fffefa;padding:clamp(64px,8vw,95px) 20px}.story-section .eyebrow,.story-section .script{color:var(--ink)}
 .timeline{max-width:640px;margin:56px auto 0;position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
