@@ -103,19 +103,29 @@ body:not(.aberto) main,body:not(.aberto) footer{display:none}
 .carousel-btn:hover{background:rgba(34, 39, 28, 0.92)}
 body:not(.aberto) .carousel-controls{display:none}
 
-/* --- CARROSSEL EDITORIAL (4 SLIDES) --- */
-.editorial-carousel-section{background:#f2efe7;padding:clamp(64px,8vw,92px) clamp(14px,4vw,24px);text-align:center}
-.editorial-carousel{position:relative;max-width:480px;width:100%;margin:32px auto 0;border-radius:12px;overflow:hidden;box-shadow:0 22px 46px rgba(45,48,32,0.18);background:#faf7f1;border:1px solid var(--line);touch-action:pan-y}
-.editorial-track{display:flex;transition:transform .55s cubic-bezier(0.22,1,0.36,1)}
-.editorial-slide{min-width:100%;margin:0;position:relative}
-.editorial-slide img{display:block;width:100%;aspect-ratio:3 / 4;object-fit:cover}
-.editorial-nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,253,248,0.75);background:rgba(34,39,28,0.55);color:#fff;font-size:20px;cursor:pointer;backdrop-filter:blur(4px);z-index:3}
-.editorial-nav.prev{left:12px}
-.editorial-nav.next{right:12px}
-.editorial-dots{display:flex;justify-content:center;gap:10px;margin-top:18px}
-.editorial-dot{width:11px;height:11px;border-radius:50%;border:1px solid var(--olive);background:transparent;cursor:pointer;padding:0;transition:background .25s,transform .25s}
-.editorial-dot.active{background:var(--olive);transform:scale(1.18)}
-.editorial-caption{margin-top:14px;font:italic clamp(17px,2.2vw,19px) 'Cormorant Garamond',serif;color:#666858}
+/* =========================================================
+   ÁLBUM DO CASAL TIPO LIVRO (INDEPENDENTE + BUQUÊS BOTÂNICOS)
+   ========================================================= */
+.book-album-section{background:radial-gradient(circle at 50% 15%, rgba(169,149,112,0.16), transparent 58%),#f2efe7;padding:clamp(56px,8vw,86px) clamp(12px,4vw,24px);text-align:center}
+.book-album-shell{position:relative;max-width:560px;width:100%;margin:0 auto;padding:18px 16px 22px;border-radius:18px;background:linear-gradient(155deg,#fcfaf5,#e9dfcc);border:1px solid rgba(169,149,112,0.45);box-shadow:0 24px 54px rgba(45,48,32,0.18);overflow:visible}
+.book-bouquet{position:absolute;width:145px;height:185px;z-index:25;pointer-events:none;filter:drop-shadow(0 10px 16px rgba(34,36,26,0.22))}
+.book-bouquet.top-right{top:-38px;right:-36px;transform:rotate(14deg)}
+.book-bouquet.bottom-left{bottom:-36px;left:-32px;transform:rotate(-16deg)}
+.book-stage{position:relative;width:100%;aspect-ratio:3 / 4;perspective:1800px;touch-action:pan-y;cursor:pointer;user-select:none}
+.book-spine{position:absolute;left:0;top:6px;bottom:6px;width:16px;border-radius:10px 3px 3px 10px;background:linear-gradient(90deg,#5b5446 0%,#8c7f67 38%,#cbbd9f 76%,#7b705c 100%);box-shadow:inset -2px 0 6px rgba(0,0,0,0.35),0 8px 18px rgba(0,0,0,0.22);z-index:20;pointer-events:none}
+.book-pages-stack{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.book-page{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform .82s cubic-bezier(0.22,1,0.36,1),box-shadow .6s ease;border-radius:4px 14px 14px 4px;box-shadow:0 16px 34px rgba(34,36,26,0.24),inset 14px 0 22px rgba(42,36,24,0.14)}
+.book-page.flipped{transform:rotateY(-172deg);pointer-events:none}
+.book-page-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:4px 14px 14px 4px;overflow:hidden;background:#faf7f1;border:8px solid #fbf8f2}
+.book-page-face::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(25,22,16,0.26) 0%,rgba(25,22,16,0.06) 9%,transparent 22%);pointer-events:none}
+.book-page-face img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block}
+.book-page-back{transform:rotateY(180deg);border-radius:14px 4px 4px 14px;background:radial-gradient(circle at 50% 45%, rgba(169,149,112,0.14), transparent 60%),linear-gradient(145deg,#f6f1e7,#e5dac7);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;color:#5b4f3d}
+.book-page-back::after{background:linear-gradient(270deg,rgba(25,22,16,0.22) 0%,transparent 18%)}
+.book-back-floral{width:155px;height:195px;margin-bottom:8px;opacity:.95;filter:drop-shadow(0 6px 12px rgba(42,36,24,0.16))}
+.book-back-monogram{font:italic 500 40px 'Cormorant Garamond',serif;color:#8e7a5a;opacity:.85}
+.book-footer-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding:0 4px}
+.book-counter{font:500 10px 'Montserrat',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#6e695c}
+.book-hint{font:italic 16px 'Cormorant Garamond',serif;color:#7a7566}
 
 /* --- SEÇÃO 2 & 3 --- */
 .details-stage{position:relative;width:1160px;height:940px}
@@ -170,21 +180,20 @@ body:not(.aberto) .carousel-controls{display:none}
 .cd-gratitude{font:400 13px 'Cormorant Garamond',serif;letter-spacing:.16em;text-transform:uppercase;color:#4f4b43;margin-bottom:14px}
 .cd-names{font:400 clamp(38px,6vw,54px)/1.1 'Great Vibes',cursive;color:#2c2a26;margin:0 0 26px}
 .cd-names span.amp{font:italic 26px 'Cormorant Garamond',serif;margin:0 10px;color:#5e584d}
-.cd-contact{font:400 11.5px/1.65 'Montserrat',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#4f4b43;max-width:460px;margin:0 auto 26px;overflow-wrap:anywhere}
 .cd-seal{width:54px;height:54px;border-radius:50%;margin:0 auto 18px;background:radial-gradient(circle at 35% 30%, #f5f0e6, #d8cfbe);border:1.5px solid #c5b9a3;box-shadow:0 5px 12px rgba(0,0,0,0.16), inset 0 2px 6px rgba(255,255,255,0.7);display:grid;place-items:center;font:italic 500 15px 'Cormorant Garamond',serif;color:#7a705f}
 .back-to-envelope{display:inline-flex;align-items:center;gap:8px;font:400 10px 'Montserrat',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#4f4b43;text-decoration:none}
 
 .details-section{background:var(--cream);padding-top:clamp(68px,9vw,100px);padding-bottom:clamp(68px,9vw,100px)}
-.details-grid{display:grid;grid-template-columns:repeat(3,1fr);max-width:850px;margin:48px auto 0;gap:0}
-.detail{padding:18px 24px;border-right:1px solid var(--line)}.detail:last-child{border:0}
+.details-grid{display:grid;grid-template-columns:repeat(2,minmax(220px,360px));justify-content:center;max-width:760px;margin:48px auto 0;gap:0}
+.detail{padding:18px 28px;border-right:1px solid var(--line)}.detail:last-child{border:0}
 .detail-icon{font-size:24px;color:var(--olive)}.detail h3{font:9px Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase;margin:14px 0 10px;color:var(--olive-dark)}
 .detail p{font-size:20px;line-height:1.4;margin:0;color:#6e7063}
 .detail-map-link{display:inline-block;margin-top:10px;font:500 9.5px 'Montserrat',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--olive-dark);text-decoration:none;border-bottom:1px solid var(--olive-dark);padding-bottom:2px}
 .story-band{min-height:clamp(380px,55vw,520px);background:linear-gradient(#27302055,#27302055),url('./img/previa-93.jpg') center/cover;display:grid;place-items:center;color:#fff;text-align:center;padding:70px 20px}
 .story-band .eyebrow{color:#e5dec9}.story-band .script{color:#fff}.story-band p{max-width:510px;margin:auto;font-size:19px;line-height:1.5;color:#f2efe6}
 .story-section{background:#fffefa;padding:clamp(64px,8vw,95px) 20px}.story-section .eyebrow,.story-section .script{color:var(--ink)}
-.timeline{max-width:700px;margin:56px auto 0;position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.timeline:before{content:"";height:1px;position:absolute;left:8%;right:8%;top:16px;background:#bfc1ad}
+.timeline{max-width:640px;margin:56px auto 0;position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.timeline:before{content:"";height:1px;position:absolute;left:12%;right:12%;top:16px;background:#bfc1ad}
 .moment{position:relative;padding-top:45px}.moment:before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:12px;height:12px;border:1px solid var(--olive);border-radius:50%;background:#fffefa}
 .moment .year{font:9px Montserrat,sans-serif;letter-spacing:.15em;color:var(--olive)}
 .moment h3{font:italic 24px 'Cormorant Garamond';font-weight:500;margin:9px 0}.moment p{font-size:16px;line-height:1.35;color:#888879;margin:0}
@@ -206,13 +215,16 @@ body:not(.aberto) .carousel-controls{display:none}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}.reveal.show{opacity:1;transform:none}
 
 @media(max-width:960px){
-  .timeline{grid-template-columns:repeat(2,1fr);row-gap:34px}.timeline:before{display:none}.moment{padding-top:25px}.moment:before{top:0}
+  .timeline{grid-template-columns:1fr;row-gap:28px}.timeline:before{display:none}.moment{padding-top:25px}.moment:before{top:0}
   .gallery{grid-template-columns:1fr 1fr;grid-template-rows:190px 160px 160px}.gallery .tile:first-child{grid-row:span 2}.gallery .tile:nth-child(4){grid-column:auto}
 }
 
 @media(max-width:650px){
   .details-grid{grid-template-columns:1fr;gap:16px;margin-top:32px}.detail{border-right:0;border-bottom:1px solid var(--line);padding:16px}
-  .editorial-nav{width:38px;height:38px;font-size:18px}
+  .book-bouquet{width:108px;height:138px}
+  .book-bouquet.top-right{top:-26px;right:-18px}
+  .book-bouquet.bottom-left{bottom:-26px;left:-16px}
+  .book-footer-bar{flex-direction:column;gap:4px}
   .gallery{grid-template-columns:1fr 1fr;grid-template-rows:160px 135px 135px}.gallery .tile:first-child{grid-row:span 2}.gallery .tile:nth-child(4){grid-column:auto}
   .carousel-controls{bottom:12px;right:12px}
   .carousel-btn{width:40px;height:40px}
@@ -269,7 +281,7 @@ body:not(.aberto) .carousel-controls{display:none}
     </div>
 
     <div class="photo-strip" id="photoStrip">
-     <img src="./img/previa-8.jpg" alt="Foto 1">
+     <img src="./img/previa-116.jpg" alt="Foto 1">
      <img src="./img/previa-83.jpg" alt="Foto 2">
      <img src="./img/previa-47.jpg" alt="Foto 3">
      <img src="./img/previa-40.jpg" alt="Foto 4">
@@ -280,8 +292,8 @@ body:not(.aberto) .carousel-controls{display:none}
      <span class="vinyl-label" id="vinylIcon">▶</span>
     </button>
 
-    <div class="polaroid" id="polaroidCard" title="Clique para ver o próximo slide">
-     <img id="polaroidImg" src="./img/slide-1.jpg" alt="Foto do casal">
+    <div class="polaroid" id="polaroidCard" title="Clique para ver a próxima foto da polaroid">
+     <img id="polaroidImg" src="./img/img3.jpeg" alt="Foto do casal">
      <div class="polaroid-caption" id="polaroidCaption">01 / 04</div>
     </div>
 
@@ -304,31 +316,39 @@ body:not(.aberto) .carousel-controls{display:none}
  </audio>
 </section>
 
-<!-- CARROSSEL EDITORIAL GERADO (4 SLIDES) -->
-<section class="editorial-carousel-section" id="carrossel-editorial">
+<!-- ÁLBUM DO CASAL TIPO LIVRO (SEM BOTÕES, COM BUQUÊS BOTÂNICOS) -->
+<section class="book-album-section" id="album-casal" aria-label="Álbum do casal">
  <div class="reveal">
-  <div class="eyebrow">Edição pré-wedding</div>
-  <h2 class="script">Carrossel do casal</h2>
-  <div class="editorial-carousel" id="editorialCarousel" aria-roledescription="carousel">
-   <div class="editorial-track" id="editorialTrack">
-    <figure class="editorial-slide">
-     <img src="./img/carrosel1.jpeg" alt="Slide 1 do carrossel de pré-wedding de Mariana e Hiago">
-    </figure>
-    <figure class="editorial-slide">
-     <img src="./img/carrosel2.jpeg" alt="Slide 2 do carrossel com moldura dividida em linho marfim">
-    </figure>
-    <figure class="editorial-slide">
-     <img src="./img/carrosel3.jpeg" alt="Slide 3 do carrossel com Mariana girando no deck">
-    </figure>
-    <figure class="editorial-slide">
-     <img src="./img/carrosel4.jpeg" alt="Slide 4 do carrossel junto à janela com Save the Date">
-    </figure>
+  <div class="book-album-shell">
+   <svg class="book-bouquet top-right" viewBox="0 0 180 220" fill="none" aria-hidden="true">
+    <path d="M90 198 C86 152 78 118 66 84" stroke="#687650" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M92 195 C106 155 122 124 142 96" stroke="#7c8a63" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="64" cy="138" rx="22" ry="10" transform="rotate(-35 64 138)" fill="#8e9c76"/>
+    <ellipse cx="122" cy="142" rx="22" ry="10" transform="rotate(32 122 142)" fill="#7d8c66"/>
+    <circle cx="92" cy="96" r="28" fill="#fbf7ef"/><circle cx="92" cy="96" r="18" fill="#efe4cf"/><circle cx="92" cy="96" r="8" fill="#d9c6a3"/>
+    <circle cx="62" cy="112" r="21" fill="#f7f1e6"/><circle cx="122" cy="114" r="20" fill="#f6efe3"/>
+    <circle cx="84" cy="64" r="13" fill="#fffdf8"/><circle cx="116" cy="74" r="11" fill="#f3e9d6"/>
+    <path d="M74 176 Q92 190 110 176 L104 190 L92 184 L80 190 Z" fill="#d8c7a8"/>
+   </svg>
+   <svg class="book-bouquet bottom-left" viewBox="0 0 180 220" fill="none" aria-hidden="true">
+    <path d="M88 196 C84 148 76 112 62 78" stroke="#687650" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M92 194 C108 152 126 120 144 92" stroke="#7c8a63" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="58" cy="134" rx="23" ry="10" transform="rotate(-38 58 134)" fill="#8e9c76"/>
+    <ellipse cx="126" cy="138" rx="23" ry="10" transform="rotate(34 126 138)" fill="#7d8c66"/>
+    <circle cx="92" cy="94" r="29" fill="#fbf7ef"/><circle cx="92" cy="94" r="18" fill="#efe4cf"/>
+    <circle cx="60" cy="110" r="21" fill="#f7f1e6"/><circle cx="124" cy="112" r="20" fill="#f6efe3"/>
+    <circle cx="94" cy="62" r="12" fill="#fffdf8"/><circle cx="120" cy="76" r="10" fill="#f3e9d6"/>
+    <path d="M72 174 Q92 189 112 174 L105 189 L92 183 L79 189 Z" fill="#d8c7a8"/>
+   </svg>
+   <div class="book-stage" id="bookStage" role="region" aria-roledescription="album" aria-label="Clique na página para virar">
+    <div class="book-spine" aria-hidden="true"></div>
+    <div class="book-pages-stack" id="bookPagesStack"></div>
    </div>
-   <button type="button" class="editorial-nav prev" id="edPrevBtn" aria-label="Slide anterior">‹</button>
-   <button type="button" class="editorial-nav next" id="edNextBtn" aria-label="Próximo slide">›</button>
+   <div class="book-footer-bar">
+    <span class="book-counter" id="bookCounter">Página 01 / 09</span>
+    <span class="book-hint">Toque na página para folhear</span>
+   </div>
   </div>
-  <div class="editorial-dots" id="editorialDots" role="tablist" aria-label="Selecionar slide"></div>
-  <p class="editorial-caption" id="editorialCaption"></p>
  </div>
 </section>
 
@@ -338,7 +358,7 @@ body:not(.aberto) .carousel-controls{display:none}
    <div class="details-stage reveal">
     <a href="#detalhes" class="details-doily">
      <div class="d-title">The<br>Details</div>
-     <div class="d-cta">Click Here</div>
+     <div class="d-cta">Click Aqui</div>
     </a>
     <svg class="vintage-key" viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
      <defs><linearGradient id="keyMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8b8378"/><stop offset="45%" stop-color="#4e4840"/><stop offset="100%" stop-color="#2c2823"/></linearGradient></defs>
@@ -349,16 +369,16 @@ body:not(.aberto) .carousel-controls{display:none}
      <rect x="42" y="166" width="14" height="6" rx="2" fill="url(#keyMetal)"/>
      <rect x="42" y="176" width="18" height="6" rx="2" fill="url(#keyMetal)"/>
     </svg>
-    <div class="d-polaroid top-right"><img src="./img/previa-36.jpg" alt="Mariana sorrindo"></div>
+    <div class="d-polaroid top-right"><img src="./img/previa-105.jpg" alt="Mariana sorrindo"></div>
     <div class="d-polaroid mid-right"><img src="./img/previa-37.jpg" alt="Mariana olhando para Hiago"></div>
-    <div class="d-polaroid bottom-left"><img src="./img/previa-63.jpg" alt="Mariana girando no deck"></div>
+    <div class="d-polaroid bottom-left"><img src="./img/carrosel7.jpeg" alt="Mariana girando no deck"></div>
     <svg class="floral-accent" viewBox="0 0 110 400" fill="none" xmlns="http://www.w3.org/2000/svg">
      <path d="M55 180 C52 240 48 310 52 385" stroke="#6f7c4a" stroke-width="3" stroke-linecap="round"/>
      <circle cx="52" cy="70" r="24" fill="#f7f4ee"/><circle cx="40" cy="108" r="22" fill="#fcfaf6"/><circle cx="64" cy="112" r="20" fill="#f0ebe0"/>
     </svg>
     <a href="#presenca" class="rsvp-plate-group">
      <div class="silver-plate"></div>
-     <div class="rsvp-envelope"><div class="r-title">Kindly<br>Rsvp</div><div class="r-cta">Click Here</div></div>
+     <div class="rsvp-envelope"><div class="r-title">Kindly<br></div><div class="r-cta">Click Aqui</div></div>
     </a>
    </div>
   </div>
@@ -369,7 +389,7 @@ body:not(.aberto) .carousel-controls{display:none}
  <div class="stage-frame" data-base-width="1120" data-base-height="900">
   <div class="stage-scaler">
    <div class="save-story-stage reveal">
-    <div class="ss-polaroid"><img src="./img/previa-8.jpg" alt="Mariana e Hiago"></div>
+    <div class="ss-polaroid"><img src="./img/previa-95.jpg" alt="Mariana e Hiago"></div>
     <a id="locationCardLink" href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x9486e0def43755a1:0x3bf333af39501886?entry=gemini&utm_source=gemini&utm_campaign=gem-default" target="_blank" rel="noopener noreferrer" class="location-card">
      <div class="loc-eyebrow">Localização</div>
      <div class="loc-title">Fazenda Pontal<br>das Águas</div>
@@ -386,15 +406,15 @@ body:not(.aberto) .carousel-controls{display:none}
      </div>
     </div>
     <svg class="lilies-center" viewBox="0 0 100 140" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M48 45 C46 80 42 110 38 135" stroke="#6f7c4a" stroke-width="3" stroke-linecap="round"/><path d="M48 22 C36 22 30 38 40 50 C48 56 60 44 58 30 Z" fill="#fbf9f4"/></svg>
-    <a href="#nossa-historia" class="our-story-oval"><svg viewBox="0 0 240 300" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="120" cy="150" rx="108" ry="138" stroke="#f5f1e8" stroke-width="12" stroke-dasharray="6 7"/><ellipse cx="120" cy="150" rx="92" ry="122" fill="rgba(32, 34, 28, 0.56)" stroke="#e6dfd3" stroke-width="2"/></svg><div class="os-content"><div class="os-title">Our<br>Story</div><div class="os-cta">Click Here</div></div></a>
+    <a href="#nossa-historia" class="our-story-oval"><svg viewBox="0 0 240 300" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="120" cy="150" rx="108" ry="138" stroke="#f5f1e8" stroke-width="12" stroke-dasharray="6 7"/><ellipse cx="120" cy="150" rx="92" ry="122" fill="rgba(32, 34, 28, 0.56)" stroke="#e6dfd3" stroke-width="2"/></svg><div class="os-content"><div class="os-title">Our<br>Story</div><div class="os-cta">Click Aqui</div></div></a>
    </div>
   </div>
  </div>
 </section>
 
 <div class="carousel-controls">
- <button class="carousel-btn" id="prevBtn" aria-label="Slide anterior">‹</button>
- <button class="carousel-btn" id="nextBtn" aria-label="Próximo slide">›</button>
+ <button class="carousel-btn" id="prevBtn" aria-label="Foto anterior da polaroid">‹</button>
+ <button class="carousel-btn" id="nextBtn" aria-label="Próxima foto da polaroid">›</button>
 </div>
 
 <section class="countdown-section" id="contagem">
@@ -411,7 +431,6 @@ body:not(.aberto) .carousel-controls{display:none}
   <p class="cd-subtitle">Até o grande dia</p>
   <div class="cd-gratitude">Com gratidão,</div>
   <div class="cd-names"><span class="n1">Mariana</span> <span class="amp">&amp;</span> <span class="n2">Hiago</span></div>
-  <p class="cd-contact">Se tiver qualquer dúvida até o dia do casamento,<br>entre em contato conosco:<br><span id="cdContactInfo">(67) 99999-9999 • MARIANAEHIAGO@GMAIL.COM</span></p>
   <div class="cd-seal" id="cdWaxSeal">M&amp;H</div>
   <a href="#convite" class="back-to-envelope">← Voltar ao envelope</a>
  </div>
@@ -420,18 +439,16 @@ body:not(.aberto) .carousel-controls{display:none}
 <section class="section details-section" id="detalhes">
  <div class="reveal"><div class="eyebrow">Com carinho, esperamos por você</div><h2 class="script">O grande dia</h2><p class="lead">Será uma alegria compartilhar esse momento tão especial com pessoas que fazem parte da nossa história.</p></div>
  <div class="details-grid reveal">
-  <article class="detail"><div class="detail-icon">✧</div><h3>Data e horário</h3><p id="detailDate">01 de maio de 2027<br>às 16 horas</p></article>
+  <article class="detail"><div class="detail-icon">✧</div><h3>Data e horário</h3><p id="detailDate">01 de maio de 2027<br>às 15 horas</p></article>
   <article class="detail"><div class="detail-icon">⌖</div><h3>Local</h3><p id="detailPlace">Fazenda Pontal das Águas<br>Campo Grande • MS</p><a id="detailMapLink" class="detail-map-link" href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x9486e0def43755a1:0x3bf333af39501886?entry=gemini&utm_source=gemini&utm_campaign=gem-default" target="_blank" rel="noopener noreferrer">Ver no mapa ↗</a></article>
-  <article class="detail"><div class="detail-icon">❀</div><h3>Traje</h3><p id="detailDress">Esporte fino<br>tons suaves</p></article>
  </div>
 </section>
 
-<section class="story-band" id="nossa-historia"><div class="reveal"><div class="eyebrow">Um amor, tantas memórias</div><h2 class="script">Our Story</h2><p>Nossa história é feita de encontros, escolhas e pequenos instantes que se tornaram eternos. Aqui começa um novo capítulo.</p></div></section>
+<section class="story-band" id="nossa-historia"><div class="reveal"><div class="eyebrow">Um amor, tantas memórias</div><h2 class="script">Nossa História</h2><p>Nossa história é feita de encontros, escolhas e pequenos instantes que se tornaram eternos. Aqui começa um novo capítulo.</p></div></section>
 <section class="story-section section">
  <div class="reveal"><div class="eyebrow">Cada detalhe nos trouxe até aqui</div><h2 class="script">Nossa trajetória</h2></div>
  <div class="timeline">
-  <article class="moment reveal"><span class="year">2021</span><h3>O encontro</h3><p>Quando nossos caminhos se cruzaram e tudo começou.</p></article>
-  <article class="moment reveal"><span class="year">2022</span><h3>O amor</h3><p>Descobrimos que a vida fica mais bonita lado a lado.</p></article>
+  <article class="moment reveal"><span class="year">2018</span><h3>O encontro</h3><p>Quando nossos caminhos se cruzaram e tudo começou.</p></article>
   <article class="moment reveal"><span class="year">2025</span><h3>A promessa</h3><p>Escolhemos construir juntos todos os nossos sonhos.</p></article>
   <article class="moment reveal"><span class="year">2027</span><h3>O nosso sim</h3><p>O começo de uma vida inteira de novas histórias.</p></article>
  </div>
@@ -441,7 +458,7 @@ body:not(.aberto) .carousel-controls{display:none}
  <div class="gallery reveal">
   <div class="tile"><img src="./img/previa-47.jpg" alt="Mariana abraçando Hiago"></div>
   <div class="tile"><img src="./img/previa-81.jpg" alt="Mariana sorrindo ao lado de Hiago"></div>
-  <div class="tile"><img src="./img/previa-63.jpg" alt="Mariana girando no deck"></div>
+  <div class="tile"><img src="./img/montanha.jpg" alt="Mariana girando no deck"></div>
   <div class="tile"><img src="./img/previa-40.jpg" alt="Hiago segurando a mão de Mariana"></div>
  </div>
 </section>
@@ -467,18 +484,27 @@ const CONFIG = {
   subtituloCard: "Você está convidado<br>para o casamento de",
   dataCurta: "01 • MAIO • 2027",
   dataCoracao: "01 MAIO 2027",
-  dataDetalhe: "01 de maio de 2027<br>às 16 horas",
-  dataCasamentoISO: "2027-05-01T16:00:00",
-  contato: "(67) 99999-9999 • MARIANAEHIAGO@GMAIL.COM",
+  dataDetalhe: "01 de maio de 2027<br>às 15 horas",
+  dataCasamentoISO: "2027-05-01T15:00:00",
   local: "Fazenda Pontal das Águas<br>Campo Grande • MS",
   enderecoCompleto: "BR-262, KM 318 - Zona Rural<br>Campo Grande - MS, 79044-000",
   mapsUrl: "https://www.google.com/maps/place//data=!4m2!3m1!1s0x9486e0def43755a1:0x3bf333af39501886?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
-  traje: "Esporte fino<br>tons suaves",
-  slidesCarrossel: [
-    { src: "./img/carrosel1.jpeg", caption: "Slide 01 / 04 — Nossas memórias na Fazenda Pontal das Águas" },
-    { src: "./img/carrosel2.jpeg", caption: "Slide 02 / 04 — Sorrisos e mãos dadas" },
-    { src: "./img/carrosel3.jpeg", caption: "Slide 03 / 04 — Onde o horizonte encontra o nosso sim" },
-    { src: "./img/carrosel4.jpeg", caption: "Slide 04 / 04 — Save the Date • 01 • 05 • 2027" }
+  fotosPolaroid: [
+    "./img/img3.jpeg",
+    "./img/img4.jpeg",
+    "./img/cerca.jpeg",
+    "./img/caminhando.jpg"
+  ],
+  paginasAlbum: [
+    { src: "./img/capa.jpg", alt: "Mariana girando no deck com vista para as montanhas" },
+    { src: "./img/img3.jpeg", alt: "Mariana e Hiago abraçados no deck" },
+    { src: "./img/img4.jpeg", alt: "Mariana e Hiago de mãos dadas olhando um para o outro" },
+    { src: "./img/cerca.jpeg", alt: "Hiago abraçando Mariana por trás sorrindo" },
+    { src: "./img/caminhando.jpg", alt: "Casal caminhando de mãos dadas no deck" },
+    { src: "./img/sorrindo.jpg", alt: "Mariana sorrindo para Hiago" },
+    { src: "./img/sorriso.jpg", alt: "Retrato de Mariana sorrindo" },
+    { src: "./img/olhar.jpeg", alt: "Hiago estendendo a mão para Mariana" },
+    { src: "./img/seolhando.jpg", alt: "Mariana encostada nas costas de Hiago" }
   ]
 };
 
@@ -489,7 +515,6 @@ document.querySelectorAll(".n2").forEach(el => el.textContent = CONFIG.nome2);
 document.getElementById("topWaxMonogram").textContent = CONFIG.monograma.replace(/\s+/g, "");
 document.getElementById("waxMonogram").textContent = CONFIG.monograma;
 document.getElementById("cdWaxSeal").textContent = CONFIG.monograma.replace(/\s+/g, "");
-document.getElementById("cdContactInfo").textContent = CONFIG.contato;
 document.getElementById("cardKicker").innerHTML = CONFIG.subtituloCard;
 document.getElementById("heroDate").textContent = CONFIG.dataCurta;
 document.getElementById("heroPlace").textContent = CONFIG.local.replace("<br>", " • ");
@@ -497,7 +522,6 @@ document.getElementById("heartDate").textContent = CONFIG.dataCoracao;
 document.getElementById("heartPlace").innerHTML = CONFIG.local;
 document.getElementById("detailDate").innerHTML = CONFIG.dataDetalhe;
 document.getElementById("detailPlace").innerHTML = CONFIG.local;
-document.getElementById("detailDress").innerHTML = CONFIG.traje;
 document.getElementById("locationCardLink").href = CONFIG.mapsUrl;
 document.getElementById("locationCardAddress").innerHTML = CONFIG.enderecoCompleto;
 document.getElementById("detailMapLink").href = CONFIG.mapsUrl;
@@ -549,53 +573,103 @@ if ("ResizeObserver" in window) {
 }
 ajustarEscalaPalcos();
 
-// Sincronia do carrossel editorial + polaroid
-let indexFoto = 0;
+// 1) POLAROID DA COLAGEM (INDEPENDENTE)
+let indexPolaroid = 0;
 const polaroidImg = document.getElementById("polaroidImg");
 const polaroidCaption = document.getElementById("polaroidCaption");
-const editorialCarousel = document.getElementById("editorialCarousel");
-const editorialTrack = document.getElementById("editorialTrack");
-const editorialCaption = document.getElementById("editorialCaption");
-const editorialDotsEl = document.getElementById("editorialDots");
-const slideImgs = editorialTrack.querySelectorAll("img");
 
-CONFIG.slidesCarrossel.forEach((slide, idx) => {
-  if (slideImgs[idx]) slideImgs[idx].src = slide.src;
-  const dot = document.createElement("button");
-  dot.type = "button";
-  dot.className = "editorial-dot";
-  dot.setAttribute("aria-label", `Ir para slide ${idx + 1}`);
-  dot.addEventListener("click", () => { indexFoto = idx; atualizarFoto(); });
-  editorialDotsEl.appendChild(dot);
+polaroidImg.addEventListener("error", () => {
+  if (polaroidImg.dataset.fallbackApplied) return;
+  polaroidImg.dataset.fallbackApplied = "1";
+  polaroidImg.src = "./img/capa.jpg";
 });
 
-function atualizarFoto() {
-  const total = CONFIG.slidesCarrossel.length;
-  const atual = CONFIG.slidesCarrossel[indexFoto];
-  editorialTrack.style.transform = `translateX(-${indexFoto * 100}%)`;
-  polaroidImg.src = atual.src;
-  polaroidCaption.textContent = `${String(indexFoto + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
-  editorialCaption.textContent = atual.caption;
-  editorialDotsEl.querySelectorAll(".editorial-dot").forEach((d, i) => d.classList.toggle("active", i === indexFoto));
+function atualizarPolaroid() {
+  const total = CONFIG.fotosPolaroid.length;
+  delete polaroidImg.dataset.fallbackApplied;
+  polaroidImg.src = CONFIG.fotosPolaroid[indexPolaroid];
+  polaroidCaption.textContent = `${String(indexPolaroid + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+}
+function proximoPolaroid(){ indexPolaroid = (indexPolaroid + 1) % CONFIG.fotosPolaroid.length; atualizarPolaroid(); }
+function anteriorPolaroid(){ indexPolaroid = (indexPolaroid - 1 + CONFIG.fotosPolaroid.length) % CONFIG.fotosPolaroid.length; atualizarPolaroid(); }
+
+document.getElementById("nextBtn").addEventListener("click", proximoPolaroid);
+document.getElementById("prevBtn").addEventListener("click", anteriorPolaroid);
+document.getElementById("polaroidCard").addEventListener("click", proximoPolaroid);
+atualizarPolaroid();
+
+// 2) ÁLBUM TIPO LIVRO (INDEPENDENTE + FOLHEAR EM 3D)
+let indexAlbum = 0;
+const bookStage = document.getElementById("bookStage");
+const bookPagesStack = document.getElementById("bookPagesStack");
+const bookCounter = document.getElementById("bookCounter");
+const totalPaginas = CONFIG.paginasAlbum.length;
+const monogramaCurto = CONFIG.monograma.replace(/\s+/g, "");
+
+const pageElements = CONFIG.paginasAlbum.map((pag, idx) => {
+  const page = document.createElement("div");
+  page.className = "book-page";
+  page.style.zIndex = String(totalPaginas - idx);
+
+  const front = document.createElement("div");
+  front.className = "book-page-face";
+  const img = document.createElement("img");
+  img.src = pag.src;
+  img.alt = pag.alt;
+  front.appendChild(img);
+
+  const back = document.createElement("div");
+  back.className = "book-page-face book-page-back";
+  back.innerHTML = `
+    <svg class="book-back-floral" viewBox="0 0 180 220" fill="none" aria-hidden="true">
+      <path d="M90 198 C88 150 84 114 78 78" stroke="#687650" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="62" cy="134" rx="22" ry="9" transform="rotate(-34 62 134)" fill="#8e9c76"/>
+      <ellipse cx="118" cy="134" rx="22" ry="9" transform="rotate(34 118 134)" fill="#7d8c66"/>
+      <circle cx="90" cy="96" r="26" fill="#fbf7ef"/><circle cx="90" cy="96" r="15" fill="#efe4cf"/>
+      <circle cx="62" cy="108" r="18" fill="#f7f1e6"/><circle cx="118" cy="108" r="18" fill="#f6efe3"/>
+      <circle cx="90" cy="66" r="12" fill="#fffdf8"/>
+    </svg>
+    <div class="book-back-monogram">${monogramaCurto}</div>
+  `;
+
+  page.appendChild(front);
+  page.appendChild(back);
+  bookPagesStack.appendChild(page);
+  return page;
+});
+
+function atualizarAlbum() {
+  pageElements.forEach((page, idx) => {
+    const isFlipped = idx < indexAlbum;
+    page.classList.toggle("flipped", isFlipped);
+    page.style.zIndex = isFlipped ? String(idx + 1) : String(totalPaginas - idx + 5);
+  });
+  bookCounter.textContent = `Página ${String(indexAlbum + 1).padStart(2, "0")} / ${String(totalPaginas).padStart(2, "0")}`;
 }
 
-function proximoSlide(){ indexFoto = (indexFoto + 1) % CONFIG.slidesCarrossel.length; atualizarFoto(); }
-function slideAnterior(){ indexFoto = (indexFoto - 1 + CONFIG.slidesCarrossel.length) % CONFIG.slidesCarrossel.length; atualizarFoto(); }
+function avancarPagina() {
+  indexAlbum = indexAlbum < totalPaginas - 1 ? indexAlbum + 1 : 0;
+  atualizarAlbum();
+}
+function voltarPagina() {
+  if (indexAlbum > 0) { indexAlbum--; atualizarAlbum(); }
+}
 
-document.getElementById("nextBtn").addEventListener("click", proximoSlide);
-document.getElementById("prevBtn").addEventListener("click", slideAnterior);
-document.getElementById("edNextBtn").addEventListener("click", proximoSlide);
-document.getElementById("edPrevBtn").addEventListener("click", slideAnterior);
-document.getElementById("polaroidCard").addEventListener("click", proximoSlide);
+bookStage.addEventListener("click", e => {
+  const rect = bookStage.getBoundingClientRect();
+  const clickX = e.clientX - rect.left;
+  if (clickX < rect.width * 0.32) voltarPagina();
+  else avancarPagina();
+});
 
-let touchStartX = 0;
-editorialCarousel.addEventListener("touchstart", e => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
-editorialCarousel.addEventListener("touchend", e => {
-  const dx = e.changedTouches[0].clientX - touchStartX;
-  if (Math.abs(dx) > 42) dx < 0 ? proximoSlide() : slideAnterior();
+let bookTouchX = 0;
+bookStage.addEventListener("touchstart", e => { bookTouchX = e.changedTouches[0].clientX; }, { passive: true });
+bookStage.addEventListener("touchend", e => {
+  const dx = e.changedTouches[0].clientX - bookTouchX;
+  if (Math.abs(dx) > 40) dx < 0 ? avancarPagina() : voltarPagina();
 }, { passive: true });
 
-atualizarFoto();
+atualizarAlbum();
 
 const vinylBtn = document.getElementById("vinylBtn");
 const vinylIcon = document.getElementById("vinylIcon");
